@@ -1,0 +1,52 @@
+// --- CENTRUM DOWODZENIA ---
+// Zmień poniższe dane na swoje. To jest jedyne miejsce, które musisz edytować.
+const config = {
+    imiona: "JAN",
+    nazwisko: "KOWALSKI",
+    dataUrodzenia: "01.01.1990",
+    pesel: "90010112345",
+    // Wrzuć zdjęcie na imgur.com i wklej tu BEZPOŚREDNI link (kończący się na .jpg lub .png)
+    zdjecieUrl: "https://i.imgur.com/8p2b9tq.jpeg", 
+    dataWaznosci: "11.07.2035" // Data ważności dowodu
+};
+// --- KONIEC CENTRUM DOWODZENIA ---
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Renderowanie danych
+    document.getElementById('user-names').textContent = config.imiona;
+    document.getElementById('user-surname').textContent = config.nazwisko;
+    document.getElementById('user-dob').textContent = config.dataUrodzenia;
+    document.getElementById('user-pesel').textContent = config.pesel;
+    document.getElementById('user-photo').src = config.zdjecieUrl;
+    document.getElementById('expiry-date').textContent = config.dataWaznosci;
+
+    // Aktualizacja zegara
+    function updateTime() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('pl-PL');
+        document.getElementById('current-time').textContent = timeString;
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    // Generowanie fałszywego kodu QR
+    const qrData = JSON.stringify({
+        firstName: config.imiona,
+        lastName: config.nazwisko,
+        birthDate: config.dataUrodzenia.split('.').reverse().join('-'), // format YYYY-MM-DD
+        documentNumber: "ABC123456", // Możesz zmienić
+        expiryDate: config.dataWaznosci.split('.').reverse().join('-'),
+        issuer: "MSWIA",
+        status: "VALID",
+        timestamp: Date.now()
+    });
+
+    new QRCode(document.getElementById("qr-code-container"), {
+        text: qrData,
+        width: 180,
+        height: 180,
+        colorDark : "#000000",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+    });
+});

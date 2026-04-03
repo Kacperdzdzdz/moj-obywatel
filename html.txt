@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>mObywatel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="apple-touch-icon" href="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/4a/5b/c2/4a5bc2d9-e380-1a61-9f93-f472f88a82b9/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/1200x630wa.png">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header-bar">
+            <span id="current-time">12:00:00</span>
+            <div class="header-icons">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/wifi.png" class="icon">
+                <img src="https://img.icons8.com/ios-filled/50/ffffff/full-battery.png" class="icon">
+            </div>
+        </div>
+        <div class="main-content">
+            <div class="doc-header">
+                <span class="back-arrow">&lt; Dokumenty</span>
+                <span class="doc-title">mDowód</span>
+                <span class="dots">...</span>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>mDowód</h2>
+                    <div class="flag"></div>
+                </div>
+                <div class="photo-section">
+                    <img id="user-photo" src="" alt="Zdjęcie">
+                    <p class="photo-validity">Zdjęcie aktualne</p>
+                </div>
+                <div class="data-section">
+                    <div class="field"><span class="label">Imiona</span><span class="value" id="user-names"></span></div>
+                    <div class="field"><span class="label">Nazwisko</span><span class="value" id="user-surname"></span></div>
+                    <div class="field"><span class="label">Data urodzenia</span><span class="value" id="user-dob"></span></div>
+                    <div class="field"><span class="label">PESEL</span><span class="value" id="user-pesel"></span></div>
+                </div>
+                <div class="card-footer">
+                    <p>Ważny do: <span id="expiry-date"></span></p>
+                </div>
+            </div>
+            <div class="qr-section">
+                <div id="qr-code-container"></div>
+                <p>Kod QR</p>
+            </div>
+        </div>
+        <div class="bottom-bar">
+            <!-- Można tu dodać ikony nawigacji dla pełnej iluzji -->
+        </div>
+    </div>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
